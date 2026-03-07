@@ -3,11 +3,9 @@ DHT20 dht20;
 LiquidCrystal_I2C lcd(33, 16, 2);
 
 void temp_humid_task(void *pvParameters){
-    Wire.begin(11, 12);
-    Serial.begin(115200);
-    dht20.begin();    
-
+    dht20.begin();
     while(1){
+
         dht20.read();
         float temperature = dht20.getTemperature();
         float humidity = dht20.getHumidity();
@@ -17,7 +15,9 @@ void temp_humid_task(void *pvParameters){
             temperature = humidity = -1;
         } 
 
-        
+        glob_humidity = humidity;
+        glob_temperature = temperature;
+
         Serial.print("Temperature: ");
         Serial.print(temperature);  
         Serial.print(" °C, Humidity: ");

@@ -3,6 +3,7 @@
 #define TEMP_HUMI_H
 #include "DHT20.h"
 #include "LiquidCrystal_I2C.h"
+#include "global.h"
 
 void temp_humid_task(void *pvParameters);
 

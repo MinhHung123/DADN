@@ -19,7 +19,7 @@ void TaskNEOBlinky(void *pvParameters) {
     vTaskDelay(1000);
 
     // Set the first pixel to blue
-    strip.setPixelColor(0, strip.Color(0, 0, 5));
+    strip.setPixelColor(0, strip.Color(5, 0, 0));
     strip.show();
     vTaskDelay(1000);
   }

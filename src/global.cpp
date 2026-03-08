@@ -11,7 +11,7 @@ String CORE_IOT_PORT;
 
 String ssid = "ESP32-YOUR NETWORK HERE!!!";
 String password = "12345678";
-String wifi_ssid = "Taolabochungmay";
-String wifi_password = "Ronaldoisgoat";
+String wifi_ssid = "TA Coffee Roastery";
+String wifi_password = "chaongaymoi";
 boolean isWifiConnected = false;
 SemaphoreHandle_t xBinarySemaphoreInternet = xSemaphoreCreateBinary();

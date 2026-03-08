@@ -1,4 +1,4 @@
-#define LED_PIN 48
+#define LED_GPIO 48
 #define SDA_PIN GPIO_NUM_11
 #define SCL_PIN GPIO_NUM_12
 
@@ -21,9 +21,10 @@ void setup() {
   Serial.begin(115200);
   Wire.begin(SDA_PIN, SCL_PIN);
   
+  pinMode(LED_GPIO, OUTPUT);
   setupSTAMode();
 
-  xTaskCreate(TaskLEDControl, "TaskLEDBlinky", 2048, NULL, 2, NULL);
+  //xTaskCreate(TaskLEDControl, "TaskLEDBlinky", 2048, NULL, 2, NULL);
   xTaskCreate(TaskNEOBlinky, "TaskNEOBlinky", 2048, NULL, 2, NULL);
   xTaskCreate(temp_humid_task, "TempHumidTask", 4096, NULL, 2, NULL);
   xTaskCreate(TaskCoreIOT, "TaskCoreIOT", 4096, NULL, 2, NULL);

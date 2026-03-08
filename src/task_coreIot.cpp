@@ -13,7 +13,7 @@ void reconnect() {
     // Tạo Client ID ngẫu nhiên để tránh trùng lặp
     String clientId = "ESP32S3-" + String(random(0xffff), HEX);
 
-    // Kết nối với Username là Token (Hungtv123)
+    // Kết nối với Username là Token
     if (client.connect(clientId.c_str(), mqtt_token, NULL)) {
         Serial.println("connected to CoreIoT!");
         // Đăng ký topic để nhận lệnh điều khiển (RPC)
@@ -28,9 +28,32 @@ void reconnect() {
 }
 
 void callback(char* topic, byte* payload, unsigned int length) {
+    char message[length + 1];
+    memcpy(message, payload, length);
+    message[length] = '\0'; 
     Serial.print("Message arrived [");
     Serial.print(topic);
-    Serial.println("] ");
+    Serial.print("]: ");
+    Serial.println(message);
+
+    StaticJsonDocument<256> doc;
+    DeserializationError error = deserializeJson(doc, message);
+    if (error) {
+        Serial.print("deserializeJson() failed: ");
+        Serial.println(error.c_str());
+        return;
+    }
+    const char* method = doc["method"];
+    if(method && strcmp(method, "setValue") == 0) {
+        bool state = doc["params"];
+        if(state) {
+            Serial.println("Turning ON the device");
+            digitalWrite(LED_GPIO, HIGH);
+        } else {
+            Serial.println("Turning OFF the device");
+            digitalWrite(LED_GPIO, LOW);
+        }
+    }
 }
 
 void TaskCoreIOT(void *pvParameters) {

@@ -7,5 +7,6 @@
 #include "global.h" 
 
 void setupSTAMode();
+void taskWebServer(void *pvParameters);
 
 #endif

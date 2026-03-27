@@ -16,20 +16,25 @@
 #include "temp_humi.h"
 #include "mainServer.h"
 #include "task_coreIot.h"
+#include "Light_sensor.h"
+#include "button.h"
 
 void setup() {
   Serial.begin(115200);
   Wire.begin(SDA_PIN, SCL_PIN);
-  
-  pinMode(LED_GPIO, OUTPUT);
+  pinMode(BUTTON_PIN_1, INPUT_PULLUP);
+  pinMode(BUTTON_PIN_2, INPUT_PULLUP);
   setupSTAMode();
 
   //xTaskCreate(TaskLEDControl, "TaskLEDBlinky", 2048, NULL, 2, NULL);
-  xTaskCreate(TaskNEOBlinky, "TaskNEOBlinky", 2048, NULL, 2, NULL);
+  //xTaskCreate(TaskNEOBlinky, "TaskNEOBlinky", 2048, NULL, 2, NULL);
   xTaskCreate(temp_humid_task, "TempHumidTask", 4096, NULL, 2, NULL);
+  xTaskCreate(taskLightSensor, "TaskLightSensor", 2048, NULL, 2, NULL);
   xTaskCreate(TaskCoreIOT, "TaskCoreIOT", 4096, NULL, 2, NULL);
+  
 }
 
 void loop() {
   //
+  scanButton();
 }
